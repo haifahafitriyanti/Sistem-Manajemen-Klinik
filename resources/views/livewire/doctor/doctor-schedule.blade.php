@@ -1,5 +1,5 @@
 <div class="space-y-6">
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div class="flex items-center gap-4">
         <a href="{{ route('doctors.index') }}"
             class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors">
@@ -16,7 +16,7 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        {{-- Schedule Table --}}
+        {{-- Tabel Jadwal --}}
         <div class="lg:col-span-3">
             <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-slate-100">
@@ -67,14 +67,14 @@
             </div>
         </div>
 
-        {{-- Add Schedule Form --}}
+        {{-- Form Tambah Jadwal --}}
         <div class="lg:col-span-2">
             <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
                 <div class="px-6 py-4 border-b border-slate-100">
                     <h2 class="text-base font-semibold text-slate-800">Tambah Jadwal</h2>
                 </div>
                 <form wire:submit="save" class="p-6 space-y-5">
-                    {{-- Day of Week --}}
+                    {{-- Hari --}}
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Hari <span class="text-red-500">*</span></label>
                         <select wire:model="day_of_week"
@@ -89,7 +89,7 @@
                         @enderror
                     </div>
 
-                    {{-- Start Time --}}
+                    {{-- Jam Mulai --}}
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Jam Mulai <span class="text-red-500">*</span></label>
                         <input wire:model="start_time" type="time"
@@ -99,7 +99,7 @@
                         @enderror
                     </div>
 
-                    {{-- End Time --}}
+                    {{-- Jam Selesai --}}
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Jam Selesai <span class="text-red-500">*</span></label>
                         <input wire:model="end_time" type="time"
@@ -109,7 +109,7 @@
                         @enderror
                     </div>
 
-                    {{-- Slot Duration --}}
+                    {{-- Durasi Slot --}}
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Durasi Slot (menit) <span class="text-red-500">*</span></label>
                         <input wire:model="slot_duration_minutes" type="number" min="5" max="120" step="5"

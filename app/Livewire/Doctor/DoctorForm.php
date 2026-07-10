@@ -26,19 +26,19 @@ class DoctorForm extends Component
     public bool $is_active = true;
 
     /**
-     * Receives the new file chosen by the user via wire:model.live.
-     * Will be a TemporaryUploadedFile when a file has been selected, null otherwise.
+     * Menerima file baru yang dipilih oleh pengguna melalui wire:model.live.
+     * Akan bernilai TemporaryUploadedFile saat file dipilih, dan null jika tidak.
      */
     public $newPhoto = null;
 
     /**
-     * Stores the existing photo path string from the database.
-     * Used only for preview — never overwritten by a file upload.
+     * Menyimpan path string foto yang sudah ada dari database.
+     * Hanya digunakan untuk pratinjau — tidak pernah ditimpa oleh unggahan file.
      */
     public ?string $existingPhotoPath = null;
 
     /**
-     * Get the validation rules.
+     * Mendapatkan aturan validasi.
      */
     protected function rules(): array
     {
@@ -54,7 +54,7 @@ class DoctorForm extends Component
     }
 
     /**
-     * Mount the component.
+     * Menginisialisasi komponen.
      */
     public function mount(?int $doctorId = null): void
     {
@@ -72,7 +72,7 @@ class DoctorForm extends Component
     }
 
     /**
-     * Save doctor.
+     * Menyimpan data dokter.
      */
     public function save(): void
     {
@@ -91,17 +91,17 @@ class DoctorForm extends Component
         ];
 
         if ($this->newPhoto) {
-            // A new file was selected — store it and update the photo column.
+            // File baru dipilih — simpan dan perbarui kolom foto.
             $newPath = $this->newPhoto->store('doctors', 'public');
             $data['photo'] = $newPath;
 
-            // Delete the old file to avoid orphaned files accumulating in storage.
+            // Hapus file lama agar tidak ada file usang yang menumpuk di storage.
             if ($this->existingPhotoPath) {
                 Storage::disk('public')->delete($this->existingPhotoPath);
             }
         }
-        // If $newPhoto is null, the 'photo' key is intentionally absent from $data
-        // so the existing path in the database is preserved unchanged.
+        // Jika $newPhoto adalah null, key 'photo' sengaja dihilangkan dari $data
+        // agar path yang ada di database tetap dipertahankan (tidak berubah).
 
         if ($this->doctorId) {
             $doctor = Doctor::findOrFail($this->doctorId);
@@ -115,7 +115,7 @@ class DoctorForm extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

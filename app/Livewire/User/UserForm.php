@@ -58,7 +58,7 @@ class UserForm extends Component
     }
 
     /**
-     * Save user (create or update).
+     * Menyimpan pengguna (buat baru atau perbarui).
      */
     public function save(): void
     {

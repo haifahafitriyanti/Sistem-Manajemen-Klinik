@@ -1,6 +1,6 @@
 <div wire:poll.30s class="space-y-8">
 
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">Dashboard</h1>

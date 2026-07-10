@@ -1,6 +1,6 @@
 <div>
     <form wire:submit="save" class="space-y-5">
-        {{-- Name --}}
+        {{-- Nama --}}
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">
                 Nama <span class="text-red-500">*</span>
@@ -59,14 +59,14 @@
             @enderror
         </div>
 
-        {{-- Is Active --}}
+        {{-- Status Aktif --}}
         <div class="flex items-center gap-3">
             <input wire:model="isActive" type="checkbox" id="is_active"
                 class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
             <label for="is_active" class="text-sm font-medium text-slate-700">Akun Aktif</label>
         </div>
 
-        {{-- Actions --}}
+        {{-- Aksi --}}
         <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
             <button type="button"
                 wire:click="$dispatch('close-user-form')"

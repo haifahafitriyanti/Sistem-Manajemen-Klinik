@@ -20,11 +20,11 @@ class MedicalRecordForm extends Component
 
     public Appointment $appointment;
 
-    /** Whether a medical record already exists for this appointment. */
+    /** Apakah rekam medis sudah ada untuk appointment ini. */
     public bool $alreadySaved = false;
 
     /**
-     * Mount and load the appointment with its relations.
+     * Menginisialisasi dan memuat appointment beserta relasinya.
      */
     public function mount(int $appointmentId): void
     {
@@ -48,7 +48,7 @@ class MedicalRecordForm extends Component
     }
 
     /**
-     * Validation rules.
+     * Aturan validasi.
      *
      * @return array<string, mixed>
      */
@@ -63,7 +63,7 @@ class MedicalRecordForm extends Component
     }
 
     /**
-     * Save the medical record and mark the appointment as done.
+     * Menyimpan rekam medis dan menandai appointment selesai (done).
      */
     public function save(): void
     {
@@ -98,7 +98,7 @@ class MedicalRecordForm extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

@@ -29,7 +29,7 @@ class ReportIndex extends Component
 
     public function applyFilter(): void
     {
-        // Triggers re-render; validation happens in render()
+        // Memicu re-render; validasi terjadi di dalam render()
         $this->validate([
             'dateFrom' => 'required|date',
             'dateTo' => 'required|date|after_or_equal:dateFrom',
@@ -37,7 +37,7 @@ class ReportIndex extends Component
     }
 
     /**
-     * Export laporan ke Excel (3 sheet).
+     * Mengekspor laporan ke Excel (3 sheet).
      */
     public function exportReport(): BinaryFileResponse
     {

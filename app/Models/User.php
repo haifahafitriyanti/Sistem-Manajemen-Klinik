@@ -22,7 +22,7 @@ class User extends Authenticatable implements PasskeyUser
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     /**
-     * Get the attributes that should be cast.
+     * Dapatkan atribut yang harus di-cast (dikonversi tipe datanya).
      *
      * @return array<string, string>
      */
@@ -35,7 +35,7 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
-     * Get the user's initials
+     * Mendapatkan inisial nama pengguna
      */
     public function initials(): string
     {
@@ -47,7 +47,7 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
-     * Check if the user is an admin.
+     * Mengecek apakah pengguna adalah seorang admin.
      */
     public function isAdmin(): bool
     {
@@ -55,7 +55,7 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
-     * Check if the user is a doctor.
+     * Mengecek apakah pengguna adalah seorang dokter.
      */
     public function isDoctor(): bool
     {
@@ -63,7 +63,7 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
-     * Check if the user is a cashier.
+     * Mengecek apakah pengguna adalah seorang kasir.
      */
     public function isCashier(): bool
     {
@@ -71,7 +71,7 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
-     * Check if the user is a receptionist.
+     * Mengecek apakah pengguna adalah seorang resepsionis.
      */
     public function isReceptionist(): bool
     {

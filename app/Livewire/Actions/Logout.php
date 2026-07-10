@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Session;
 class Logout
 {
     /**
-     * Log the current user out of the application.
+     * Mengeluarkan pengguna saat ini dari aplikasi.
      */
     public function __invoke()
     {

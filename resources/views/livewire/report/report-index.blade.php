@@ -1,6 +1,6 @@
 <div class="space-y-6">
 
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">Laporan Statistik</h1>
@@ -70,7 +70,7 @@
         </div>
         <div class="p-6 space-y-6">
 
-            {{-- 4 Summary Cards --}}
+            {{-- 4 Kartu Ringkasan --}}
             @php
                 $statusMap = [
                     'waiting'     => ['label' => 'Menunggu',         'color' => 'yellow'],
@@ -97,7 +97,7 @@
                 @endforeach
             </div>
 
-            {{-- Breakdown Table --}}
+            {{-- Tabel Rincian --}}
             @if($statusBreakdown->isNotEmpty())
                 <div class="overflow-hidden rounded-lg border border-slate-200">
                     <table class="w-full text-sm">
@@ -148,7 +148,7 @@
         </div>
         <div class="p-6 space-y-6">
 
-            {{-- Summary Row --}}
+            {{-- Baris Ringkasan --}}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <div class="bg-emerald-50 rounded-xl px-5 py-4 border border-emerald-100">
                     <p class="text-2xl font-bold text-emerald-700">
@@ -168,7 +168,7 @@
                 </div>
             </div>
 
-            {{-- Breakdown by Payment Method --}}
+            {{-- Rincian berdasarkan Metode Pembayaran --}}
             @if($revenueByMethod->isNotEmpty())
                 <div class="overflow-hidden rounded-lg border border-slate-200">
                     <table class="w-full text-sm">

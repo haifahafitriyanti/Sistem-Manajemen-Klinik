@@ -1,12 +1,12 @@
 <div class="max-w-2xl mx-auto space-y-6">
 
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div>
         <h1 class="text-2xl font-bold tracking-tight text-slate-900">Rekam Medis</h1>
         <p class="mt-1 text-sm text-slate-500">Cari pasien untuk melihat riwayat rekam medis.</p>
     </div>
 
-    {{-- Search Input --}}
+    {{-- Input Pencarian --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
         <div class="relative">
             <svg class="absolute left-3 top-2.5 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    {{-- Results --}}
+    {{-- Hasil --}}
     @if($results->isEmpty())
         <div class="text-center py-16 text-slate-400">
             <svg class="w-10 h-10 mx-auto mb-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

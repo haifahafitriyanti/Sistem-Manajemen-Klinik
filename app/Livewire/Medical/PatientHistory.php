@@ -10,7 +10,7 @@ class PatientHistory extends Component
     public string $patientId;
 
     /**
-     * Mount the component.
+     * Menginisialisasi komponen.
      */
     public function mount(string $patientId): void
     {
@@ -22,7 +22,7 @@ class PatientHistory extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {
@@ -36,7 +36,7 @@ class PatientHistory extends Component
             ->orderByDesc('id')
             ->get();
 
-        // Use the first matching appointment for patient display name
+        // Menggunakan appointment pertama yang cocok untuk nama tampilan pasien
         $patientName = $appointments->first()?->patient_name ?? $this->patientId;
 
         return view('livewire.medical.patient-history', compact('appointments', 'patientName'))

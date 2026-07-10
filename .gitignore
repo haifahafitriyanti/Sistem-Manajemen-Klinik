@@ -28,3 +28,5 @@ yarn-error.log
 boost.json
 PRD.MD
 .agents/
+/spec/
+*api*

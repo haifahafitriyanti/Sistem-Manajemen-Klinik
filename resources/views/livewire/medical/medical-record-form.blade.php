@@ -1,13 +1,13 @@
 <div class="max-w-3xl mx-auto space-y-6">
 
-    {{-- Flash message --}}
+    {{-- Pesan Flash --}}
     @if(session('success'))
         <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl px-5 py-3 text-sm">
             {{ session('success') }}
         </div>
     @endif
 
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div class="flex items-center gap-4">
         <a href="{{ route('appointments.index') }}"
             class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors">
@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    {{-- Patient Info Card --}}
+    {{-- Kartu Info Pasien --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
         <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 rounded-t-xl">
             <h2 class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Informasi Pasien</h2>
@@ -60,7 +60,7 @@
         </div>
     </div>
 
-    {{-- Status guard: not in_progress --}}
+    {{-- Penjagaan status: bukan in_progress --}}
     @if($appointment->status !== 'in_progress' && !$alreadySaved)
         <div class="bg-amber-50 border border-amber-200 rounded-xl px-6 py-5">
             <div class="flex items-start gap-3">
@@ -79,7 +79,7 @@
         </div>
     @endif
 
-    {{-- Medical Record Form / Read-only view --}}
+    {{-- Form Rekam Medis / Tampilan hanya-baca --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
         <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 rounded-t-xl flex items-center justify-between">
             <h2 class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Rekam Medis</h2>
@@ -92,7 +92,7 @@
 
         <div class="p-6">
             @if($alreadySaved || $appointment->status !== 'in_progress')
-                {{-- Read-only mode --}}
+                {{-- Mode hanya-baca --}}
                 <div class="space-y-5">
                     <div>
                         <p class="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">Keluhan</p>
@@ -112,7 +112,7 @@
                     </div>
                 </div>
             @else
-                {{-- Editable form --}}
+                {{-- Form yang dapat diedit --}}
                 <form wire:submit="save" class="space-y-5">
 
                     {{-- Keluhan --}}

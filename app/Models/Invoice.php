@@ -14,7 +14,7 @@ class Invoice extends Model
     use HasFactory;
 
     /**
-     * No updated_at — table only has created_at.
+     * Tidak ada updated_at — tabel ini hanya memiliki created_at.
      *
      * @var string|null
      */
@@ -47,7 +47,7 @@ class Invoice extends Model
     }
 
     /**
-     * Get the appointment this invoice belongs to.
+     * Dapatkan appointment (janji temu) yang berelasi dengan tagihan ini.
      */
     public function appointment(): BelongsTo
     {
@@ -55,7 +55,7 @@ class Invoice extends Model
     }
 
     /**
-     * Get the cashier user who processed this invoice.
+     * Dapatkan user kasir yang memproses tagihan ini.
      */
     public function cashier(): BelongsTo
     {
@@ -63,7 +63,7 @@ class Invoice extends Model
     }
 
     /**
-     * Generate a unique invoice number for a new invoice.
+     * Menghasilkan nomor tagihan unik untuk tagihan baru.
      * Format: INV-YYYYMMDD-0001
      */
     public static function generateInvoiceNumber(): string
@@ -74,7 +74,7 @@ class Invoice extends Model
     }
 
     /**
-     * Scope: filter by payment status.
+     * Scope: filter berdasarkan status pembayaran.
      */
     public function scopeByStatus(Builder $query, string $status): Builder
     {

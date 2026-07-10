@@ -54,7 +54,7 @@ class PendapatanSheet implements FromCollection, ShouldAutoSize, WithHeadings, W
             $grandCount += $row->jumlah_transaksi;
         }
 
-        // Grand total row
+        // Baris grand total
         $data->push(['', 'TOTAL', $grandCount, $grandTotal]);
 
         return $data;

@@ -24,7 +24,7 @@ class AppointmentForm extends Component
 
     public string $complaint = '';
 
-    /** @var array<string> Available time slots for the selected doctor/date combo */
+    /** @var array<string> Slot waktu yang tersedia untuk kombinasi dokter/tanggal yang dipilih */
     public array $availableSlots = [];
 
     public string $noScheduleMessage = '';
@@ -33,7 +33,7 @@ class AppointmentForm extends Component
     public array $doctors = [];
 
     /**
-     * Boot: load doctors once.
+     * Boot: memuat data dokter sekali saat inisialisasi.
      */
     public function mount(): void
     {
@@ -47,7 +47,7 @@ class AppointmentForm extends Component
     }
 
     /**
-     * React to doctor or date changes and reload slots.
+     * Bereaksi terhadap perubahan dokter atau tanggal dan memuat ulang slot waktu.
      */
     public function updated(string $field): void
     {
@@ -58,7 +58,7 @@ class AppointmentForm extends Component
     }
 
     /**
-     * Load available time slots for the selected doctor on the selected date.
+     * Memuat slot waktu yang tersedia untuk dokter yang dipilih pada tanggal yang dipilih.
      */
     public function loadAvailableSlots(): void
     {
@@ -71,7 +71,7 @@ class AppointmentForm extends Component
 
         $date = Carbon::parse($this->date);
 
-        // Map Carbon day-of-week (1=Mon…7=Sun) to Indonesian names
+        // Memetakan hari-dalam-minggu Carbon (1=Senin…7=Minggu) ke nama hari dalam bahasa Indonesia
         $dayMap = [
             1 => 'Senin',
             2 => 'Selasa',
@@ -94,14 +94,14 @@ class AppointmentForm extends Component
             return;
         }
 
-        // Generate all slots from start_time to end_time
+        // Menghasilkan semua slot waktu dari start_time hingga end_time
         $allSlots = $this->generateSlots(
             $schedule->start_time,
             $schedule->end_time,
             $schedule->slot_duration_minutes
         );
 
-        // Fetch taken slots (not cancelled)
+        // Mengambil slot yang sudah terisi (tidak dibatalkan)
         $takenSlots = Appointment::where('doctor_id', $this->doctor_id)
             ->whereDate('date', $this->date)
             ->whereIn('status', ['waiting', 'in_progress', 'done'])
@@ -116,7 +116,7 @@ class AppointmentForm extends Component
     }
 
     /**
-     * Generate time slots between start and end with the given interval.
+     * Menghasilkan slot waktu antara waktu mulai dan waktu selesai dengan interval yang diberikan.
      *
      * @return array<string>
      */
@@ -126,7 +126,7 @@ class AppointmentForm extends Component
         $current = Carbon::createFromTimeString($startTime);
         $end = Carbon::createFromTimeString($endTime);
 
-        // Last slot must start before end_time (a slot at end_time has no duration)
+        // Slot terakhir harus dimulai sebelum end_time (slot pada end_time tidak memiliki durasi)
         while ($current->lt($end)) {
             $slots[] = $current->format('H:i');
             $current->addMinutes($intervalMinutes);
@@ -136,7 +136,7 @@ class AppointmentForm extends Component
     }
 
     /**
-     * Validation rules.
+     * Aturan validasi.
      *
      * @return array<string, mixed>
      */
@@ -154,7 +154,7 @@ class AppointmentForm extends Component
     }
 
     /**
-     * Custom validation messages.
+     * Pesan validasi kustom.
      *
      * @return array<string, string>
      */
@@ -167,7 +167,7 @@ class AppointmentForm extends Component
     }
 
     /**
-     * Save the new appointment.
+     * Menyimpan appointment (janji temu) baru.
      */
     public function save(): void
     {
@@ -175,7 +175,7 @@ class AppointmentForm extends Component
             abort(403);
         }
 
-        // Reload slots right before validation so the rule has fresh data
+        // Memuat ulang slot tepat sebelum validasi agar aturan menggunakan data yang segar
         $this->loadAvailableSlots();
 
         $this->validate();
@@ -201,7 +201,7 @@ class AppointmentForm extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

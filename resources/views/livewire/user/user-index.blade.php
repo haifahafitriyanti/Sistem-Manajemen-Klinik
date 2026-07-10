@@ -1,6 +1,6 @@
 <div class="space-y-6">
 
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">Manajemen Pengguna</h1>
@@ -15,10 +15,10 @@
         </button>
     </div>
 
-    {{-- Filters --}}
+    {{-- Filter --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
         <div class="flex flex-col sm:flex-row gap-3">
-            {{-- Search --}}
+            {{-- Pencarian --}}
             <div class="relative flex-1">
                 <svg class="absolute left-3 top-2.5 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -41,7 +41,7 @@
         </div>
     </div>
 
-    {{-- Table --}}
+    {{-- Tabel --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <table class="w-full text-sm">
             <thead>
@@ -158,8 +158,8 @@
                                         </svg>
                                     </button>
                                 @else
-                                    <button wire:click="resetPassword({{ $user->id }})"
-                                        wire:confirm="Reset password untuk {{ $user->name }}? Password baru akan ditampilkan sekali."
+                                    <button wire:click="openResetModal({{ $user->id }})"
+                                        wire:confirm="Reset password untuk {{ $user->name }}?"
                                         title="Reset Password"
                                         class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -214,45 +214,48 @@
         </div>
     @endif
 
-    {{-- Modal Reset Password Result --}}
+    {{-- Modal Reset Password --}}
     @if($showResetModal)
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm"
+            x-data x-on:keydown.escape.window="$wire.closeResetModal()">
             <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm mx-4">
-                <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-                    <h2 class="text-lg font-semibold text-slate-800">Password Baru</h2>
-                    <button wire:click="closeResetModal"
-                        class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-                <div class="p-6 space-y-4">
-                    <p class="text-sm text-slate-600">
-                        Password untuk <span class="font-semibold text-slate-800">{{ $resetUserName }}</span> telah direset.
-                        Catat password berikut sebelum menutup jendela ini.
-                    </p>
-                    <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-4 py-3">
-                        <span class="font-mono text-lg font-semibold text-indigo-700 tracking-widest select-all">
-                            {{ $newPassword }}
-                        </span>
-                        <button type="button"
-                            x-data
-                            x-on:click="navigator.clipboard.writeText('{{ $newPassword }}').then(() => { $el.innerText = 'Disalin!'; setTimeout(() => $el.innerText = 'Salin', 1500) })"
-                            class="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors ml-3">
-                            Salin
+                <form wire:submit="updatePassword">
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                        <h2 class="text-lg font-semibold text-slate-800">Reset Password</h2>
+                        <button type="button" wire:click="closeResetModal"
+                            class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
                         </button>
                     </div>
-                    <p class="text-xs text-amber-600">
-                        Password ini tidak akan ditampilkan lagi. Pastikan telah dicatat.
-                    </p>
-                    <div class="flex justify-end pt-1">
-                        <button wire:click="closeResetModal"
-                            class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors">
-                            Tutup
-                        </button>
+                    <div class="p-6 space-y-4">
+                        <p class="text-sm text-slate-600">
+                            Masukkan password baru untuk <span class="font-semibold text-slate-800">{{ $resetUserName }}</span>.
+                        </p>
+                        
+                        <div>
+                            <label for="newPassword" class="block text-sm font-medium text-slate-700 mb-1">Password Baru</label>
+                            <input wire:model="newPassword" type="text" id="newPassword" 
+                                class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 @error('newPassword') border-rose-300 focus:ring-rose-500 @enderror"
+                                placeholder="Minimal 6 karakter" autocomplete="off" autofocus>
+                            @error('newPassword')
+                                <p class="mt-1 text-xs text-rose-500">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="flex justify-end pt-2 gap-2">
+                            <button type="button" wire:click="closeResetModal"
+                                class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
+                                Batal
+                            </button>
+                            <button type="submit"
+                                class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors">
+                                Simpan
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
     @endif

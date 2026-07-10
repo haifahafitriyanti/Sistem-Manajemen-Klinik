@@ -13,7 +13,7 @@ class DoctorSchedule extends Model
     use HasFactory;
 
     /**
-     * Indicates if the model should be timestamped.
+     * Menandakan apakah model harus menggunakan timestamp.
      *
      * @var bool
      */
@@ -29,7 +29,7 @@ class DoctorSchedule extends Model
     ];
 
     /**
-     * Get the casts for the model.
+     * Dapatkan konversi tipe data (casts) untuk model ini.
      *
      * @return array<string, string>
      */
@@ -42,7 +42,7 @@ class DoctorSchedule extends Model
     }
 
     /**
-     * Get the doctor that owns the schedule.
+     * Dapatkan data dokter yang memiliki jadwal ini.
      */
     public function doctor(): BelongsTo
     {

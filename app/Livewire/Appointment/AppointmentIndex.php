@@ -17,13 +17,13 @@ class AppointmentIndex extends Component
 
     public bool $showForm = false;
 
-    /** @var int|null ID being cancelled — triggers inline cancellation reason input */
+    /** @var int|null ID yang sedang dibatalkan — memicu input alasan pembatalan inline */
     public ?int $cancellingId = null;
 
     public string $cancellationReason = '';
 
     /**
-     * Open the "Tambah Appointment" modal.
+     * Membuka modal "Tambah Appointment".
      */
     public function openCreate(): void
     {
@@ -31,7 +31,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Close the form modal.
+     * Menutup modal form.
      */
     public function closeForm(): void
     {
@@ -39,7 +39,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Handle appointment-saved event from AppointmentForm.
+     * Menangani event appointment-saved dari AppointmentForm.
      */
     #[On('appointment-saved')]
     public function onAppointmentSaved(): void
@@ -48,7 +48,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Advance an appointment from waiting → in_progress.
+     * Mengubah status appointment dari waiting → in_progress.
      */
     public function startExamination(int $appointmentId): void
     {
@@ -60,7 +60,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Show the inline cancellation reason input for an appointment.
+     * Menampilkan input alasan pembatalan sebaris untuk appointment.
      */
     public function initCancel(int $appointmentId): void
     {
@@ -69,7 +69,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Abort an ongoing cancellation.
+     * Membatalkan proses pembatalan yang sedang berlangsung.
      */
     public function abortCancel(): void
     {
@@ -78,7 +78,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Confirm cancellation with an optional reason.
+     * Mengonfirmasi pembatalan dengan alasan opsional.
      */
     public function confirmCancel(int $appointmentId): void
     {
@@ -96,7 +96,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {
@@ -122,7 +122,7 @@ class AppointmentIndex extends Component
     }
 
     /**
-     * Abort with 403 if the user lacks access.
+     * Membatalkan permintaan dengan 403 jika pengguna tidak memiliki akses.
      */
     private function authorizeAccess(): void
     {

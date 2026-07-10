@@ -15,7 +15,7 @@ class Appointment extends Model
     use HasFactory;
 
     /**
-     * Disable updated_at — table only has created_at.
+     * Nonaktifkan updated_at — tabel ini hanya memiliki created_at.
      *
      * @var string|null
      */
@@ -37,7 +37,7 @@ class Appointment extends Model
     ];
 
     /**
-     * Get the casts for the model.
+     * Dapatkan konversi tipe data (casts) untuk model ini.
      *
      * @return array<string, string>
      */
@@ -50,7 +50,7 @@ class Appointment extends Model
     }
 
     /**
-     * Get the doctor that owns this appointment.
+     * Dapatkan data dokter yang terkait dengan appointment ini.
      */
     public function doctor(): BelongsTo
     {
@@ -58,7 +58,7 @@ class Appointment extends Model
     }
 
     /**
-     * Get the medical record for this appointment.
+     * Dapatkan rekam medis untuk appointment ini.
      */
     public function medicalRecord(): HasOne
     {
@@ -66,7 +66,7 @@ class Appointment extends Model
     }
 
     /**
-     * Get the invoice for this appointment.
+     * Dapatkan tagihan (invoice) untuk appointment ini.
      */
     public function invoice(): HasOne
     {
@@ -74,7 +74,7 @@ class Appointment extends Model
     }
 
     /**
-     * Mark this appointment as done and auto-create an invoice if one doesn't exist.
+     * Menandai appointment ini sebagai selesai (done) dan otomatis membuat tagihan jika belum ada.
      */
     public function markAsDone(): bool
     {
@@ -99,7 +99,7 @@ class Appointment extends Model
     }
 
     /**
-     * Scope: today's appointments.
+     * Scope: appointment hari ini.
      */
     public function scopeToday(Builder $query): Builder
     {
@@ -107,7 +107,7 @@ class Appointment extends Model
     }
 
     /**
-     * Scope: filter by status.
+     * Scope: filter berdasarkan status.
      */
     public function scopeByStatus(Builder $query, string $status): Builder
     {
@@ -115,8 +115,8 @@ class Appointment extends Model
     }
 
     /**
-     * Generate the next queue number for this doctor today.
-     * Counts all non-cancelled appointments for the doctor on the same date, adds 1.
+     * Menghasilkan nomor antrean berikutnya untuk dokter ini pada hari ini.
+     * Menghitung semua appointment yang tidak dibatalkan untuk dokter pada tanggal yang sama, lalu ditambah 1.
      */
     public function generateQueueNumber(): int
     {

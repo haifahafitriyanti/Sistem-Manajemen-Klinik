@@ -1,6 +1,6 @@
 <div class="max-w-4xl mx-auto space-y-6">
 
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div class="flex items-center gap-4">
         <a href="{{ route('appointments.index') }}"
             class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors">
@@ -18,7 +18,7 @@
         </div>
     </div>
 
-    {{-- History list --}}
+    {{-- Daftar Riwayat --}}
     @if($appointments->isEmpty())
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm px-6 py-16 text-center">
             <svg class="w-10 h-10 mx-auto mb-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,16 +34,16 @@
                     x-data="{ open: false }"
                     class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
 
-                    {{-- Row header (always visible) --}}
+                    {{-- Header baris (selalu terlihat) --}}
                     <button type="button" @click="open = !open"
                         class="w-full flex items-center gap-4 px-6 py-4 text-left hover:bg-slate-50 transition-colors">
-                        {{-- Date --}}
+                        {{-- Tanggal --}}
                         <div class="w-24 shrink-0">
                             <p class="text-sm font-semibold text-slate-800">{{ $apt->date->format('d M Y') }}</p>
                             <p class="text-xs text-slate-400 font-mono mt-0.5">{{ $apt->time_slot }}</p>
                         </div>
 
-                        {{-- Doctor --}}
+                        {{-- Dokter --}}
                         <div class="flex-1 min-w-0">
                             <p class="text-sm font-medium text-slate-700 truncate">{{ $apt->doctor->name }}</p>
                             @if($apt->medicalRecord)
@@ -55,7 +55,7 @@
                             @endif
                         </div>
 
-                        {{-- Status badge --}}
+                        {{-- Lencana Status --}}
                         <div class="shrink-0">
                             @if($apt->status === 'waiting')
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">Menunggu</span>
@@ -76,7 +76,7 @@
                         </svg>
                     </button>
 
-                    {{-- Expanded details --}}
+                    {{-- Detail yang diperluas --}}
                     <div x-show="open" x-transition style="display: none;"
                         class="border-t border-slate-100 px-6 py-5 bg-slate-50 space-y-4">
                         @if($apt->complaint)

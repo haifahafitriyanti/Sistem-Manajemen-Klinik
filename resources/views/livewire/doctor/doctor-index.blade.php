@@ -1,5 +1,5 @@
 <div class="space-y-6">
-    {{-- Page Header --}}
+    {{-- Header Halaman --}}
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">Manajemen Dokter</h1>
@@ -14,7 +14,7 @@
         </button>
     </div>
 
-    {{-- Search --}}
+    {{-- Pencarian --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
         <div class="relative">
             <svg class="absolute left-3 top-2.5 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -27,7 +27,7 @@
         </div>
     </div>
 
-    {{-- Table --}}
+    {{-- Tabel --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <table class="w-full text-sm">
             <thead>

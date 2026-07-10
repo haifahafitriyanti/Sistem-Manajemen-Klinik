@@ -23,8 +23,10 @@ class UserIndex extends Component
 
     public string $resetUserName = '';
 
+    public ?int $resetUserId = null;
+
     /**
-     * Open modal for creating a new user.
+     * Membuka modal form untuk membuat pengguna baru.
      */
     public function openCreate(): void
     {
@@ -33,7 +35,7 @@ class UserIndex extends Component
     }
 
     /**
-     * Open modal for editing a user.
+     * Membuka modal form untuk mengedit pengguna.
      */
     public function openEdit(int $userId): void
     {
@@ -42,7 +44,7 @@ class UserIndex extends Component
     }
 
     /**
-     * Close the form modal.
+     * Menutup modal form.
      */
     public function closeForm(): void
     {
@@ -51,7 +53,7 @@ class UserIndex extends Component
     }
 
     /**
-     * Toggle the active status of a user.
+     * Mengubah status aktif pengguna.
      */
     public function toggleActive(int $userId): void
     {
@@ -68,9 +70,9 @@ class UserIndex extends Component
     }
 
     /**
-     * Reset password for a user and show the new password in a modal.
+     * Membuka modal untuk mereset password pengguna.
      */
-    public function resetPassword(int $userId): void
+    public function openResetModal(int $userId): void
     {
         if (auth()->user()->role !== 'admin') {
             abort(403);
@@ -81,26 +83,48 @@ class UserIndex extends Component
         }
 
         $user = User::findOrFail($userId);
-        $plain = Str::random(8);
-        $user->update(['password' => $plain]);
-
-        $this->newPassword = $plain;
+        
+        $this->resetUserId = $user->id;
         $this->resetUserName = $user->name;
+        $this->newPassword = '';
         $this->showResetModal = true;
     }
 
     /**
-     * Close the reset-password result modal.
+     * Memperbarui password pengguna.
+     */
+    public function updatePassword(): void
+    {
+        if (auth()->user()->role !== 'admin') {
+            abort(403);
+        }
+
+        $this->validate([
+            'newPassword' => 'required|min:6',
+        ]);
+
+        if ($this->resetUserId) {
+            $user = User::findOrFail($this->resetUserId);
+            $user->update(['password' => bcrypt($this->newPassword)]);
+        }
+
+        $this->closeResetModal();
+    }
+
+    /**
+     * Menutup modal hasil reset password.
      */
     public function closeResetModal(): void
     {
         $this->showResetModal = false;
         $this->newPassword = '';
         $this->resetUserName = '';
+        $this->resetUserId = null;
+        $this->resetValidation('newPassword');
     }
 
     /**
-     * Handle the 'user-saved' event from UserForm.
+     * Menangani event 'user-saved' dari UserForm.
      */
     #[On('user-saved')]
     public function onUserSaved(): void

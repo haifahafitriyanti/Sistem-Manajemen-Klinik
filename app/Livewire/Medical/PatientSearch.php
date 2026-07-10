@@ -13,7 +13,7 @@ class PatientSearch extends Component
     public string $search = '';
 
     /**
-     * Reset pagination when search changes.
+     * Mengatur ulang paginasi saat pencarian berubah.
      */
     public function updatingSearch()
     {
@@ -21,7 +21,7 @@ class PatientSearch extends Component
     }
 
     /**
-     * Mount the component with role guard.
+     * Menginisialisasi komponen dengan penjagaan hak akses (role).
      */
     public function mount(): void
     {
@@ -31,7 +31,7 @@ class PatientSearch extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

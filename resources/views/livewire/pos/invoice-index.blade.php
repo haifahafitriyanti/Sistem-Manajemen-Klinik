@@ -15,10 +15,10 @@
         </div>
     </div>
 
-    {{-- Filters --}}
+    {{-- Filter --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
         <div class="flex flex-col sm:flex-row gap-3">
-            {{-- Search --}}
+            {{-- Pencarian --}}
             <div class="relative flex-1">
                 <svg class="absolute left-3 top-2.5 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -75,7 +75,7 @@
         </div>
     </div>
 
-    {{-- Table --}}
+    {{-- Tabel --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <table class="w-full text-sm">
             <thead>

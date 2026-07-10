@@ -20,7 +20,7 @@ class MedicalRecord extends Model
     ];
 
     /**
-     * Get the appointment that owns this record.
+     * Dapatkan appointment (janji temu) yang memiliki rekam medis ini.
      */
     public function appointment(): BelongsTo
     {
@@ -28,7 +28,7 @@ class MedicalRecord extends Model
     }
 
     /**
-     * Get the doctor who created this record.
+     * Dapatkan dokter yang membuat rekam medis ini.
      */
     public function doctor(): BelongsTo
     {

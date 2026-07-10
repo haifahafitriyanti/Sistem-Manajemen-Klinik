@@ -75,7 +75,7 @@
                 class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
         </div>
 
-        {{-- Actions --}}
+        {{-- Aksi --}}
         <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
             <button type="button"
                 x-on:click="$dispatch('close-appointment-form')"

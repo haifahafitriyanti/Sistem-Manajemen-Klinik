@@ -28,7 +28,7 @@ class Doctor extends Model
     ];
 
     /**
-     * Get the casts for the model.
+     * Dapatkan konversi tipe data (casts) untuk model ini.
      *
      * @return array<string, string>
      */
@@ -42,7 +42,7 @@ class Doctor extends Model
     }
 
     /**
-     * Get the category this doctor belongs to.
+     * Dapatkan kategori dokter ini.
      */
     public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -50,7 +50,7 @@ class Doctor extends Model
     }
 
     /**
-     * Get the schedules for the doctor.
+     * Dapatkan jadwal untuk dokter ini.
      */
     public function schedules(): HasMany
     {
@@ -58,7 +58,7 @@ class Doctor extends Model
     }
 
     /**
-     * Get the appointments for the doctor.
+     * Dapatkan appointment (janji temu) untuk dokter ini.
      */
     public function appointments(): HasMany
     {
@@ -66,7 +66,7 @@ class Doctor extends Model
     }
 
     /**
-     * Scope a query to only include active doctors.
+     * Scope query untuk hanya menyertakan dokter yang aktif.
      */
     public function scopeActive(Builder $query): Builder
     {

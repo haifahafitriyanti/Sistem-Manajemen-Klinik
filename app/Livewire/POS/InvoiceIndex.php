@@ -29,7 +29,7 @@ class InvoiceIndex extends Component
     }
 
     /**
-     * Reset pagination when filters change.
+     * Mengatur ulang paginasi saat filter berubah.
      */
     public function updatedSearch(): void
     {
@@ -47,7 +47,7 @@ class InvoiceIndex extends Component
     }
 
     /**
-     * Export invoices to Excel.
+     * Mengekspor data tagihan (invoice) ke Excel.
      */
     public function exportExcel(): mixed
     {
@@ -60,7 +60,7 @@ class InvoiceIndex extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

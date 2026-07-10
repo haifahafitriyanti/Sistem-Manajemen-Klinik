@@ -22,7 +22,7 @@ class InvoicePayment extends Component
     public string $notes = '';
 
     /**
-     * Mount the component.
+     * Menginisialisasi komponen.
      */
     public function mount(int $invoiceId): void
     {
@@ -38,7 +38,7 @@ class InvoicePayment extends Component
     }
 
     /**
-     * Recompute total when discount changes.
+     * Menghitung ulang total saat diskon berubah.
      */
     public function updatedDiscount(): void
     {
@@ -47,7 +47,7 @@ class InvoicePayment extends Component
     }
 
     /**
-     * Validation rules.
+     * Aturan validasi.
      *
      * @return array<string, mixed>
      */
@@ -62,7 +62,7 @@ class InvoicePayment extends Component
     }
 
     /**
-     * Process the payment.
+     * Memproses pembayaran.
      */
     public function confirmPayment(): void
     {
@@ -92,7 +92,7 @@ class InvoicePayment extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

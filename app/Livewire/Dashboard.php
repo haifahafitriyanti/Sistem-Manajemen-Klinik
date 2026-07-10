@@ -11,7 +11,7 @@ use Livewire\Component;
 class Dashboard extends Component
 {
     /**
-     * Render the dashboard with all widget data.
+     * Menampilkan dashboard beserta semua data widget.
      */
     public function render()
     {
@@ -63,7 +63,7 @@ class Dashboard extends Component
     }
 
     /**
-     * Compute financial widget data for admin role.
+     * Menghitung data widget finansial untuk peran admin.
      *
      * @return array{
      *   revenue_this_month: float,
@@ -112,7 +112,7 @@ class Dashboard extends Component
     }
 
     /**
-     * Map PHP's day-of-week integer to the Indonesian day name stored in doctor_schedules.
+     * Memetakan integer hari-dalam-minggu PHP ke nama hari dalam bahasa Indonesia yang disimpan di doctor_schedules.
      */
     private function getTodayDayName(): string
     {

@@ -15,7 +15,7 @@ class DoctorIndex extends Component
     public ?int $editingDoctorId = null;
 
     /**
-     * Open the form modal for creating a new doctor.
+     * Membuka modal form untuk membuat data dokter baru.
      */
     public function openCreate(): void
     {
@@ -24,7 +24,7 @@ class DoctorIndex extends Component
     }
 
     /**
-     * Open the form modal for editing a doctor.
+     * Membuka modal form untuk mengedit data dokter.
      */
     public function openEdit(int $doctorId): void
     {
@@ -33,7 +33,7 @@ class DoctorIndex extends Component
     }
 
     /**
-     * Close the form modal.
+     * Menutup modal form.
      */
     public function closeForm(): void
     {
@@ -42,7 +42,7 @@ class DoctorIndex extends Component
     }
 
     /**
-     * Toggle the active status of a doctor.
+     * Mengubah status aktif seorang dokter.
      */
     public function toggleActive(int $doctorId): void
     {
@@ -55,7 +55,7 @@ class DoctorIndex extends Component
     }
 
     /**
-     * Delete a doctor.
+     * Menghapus data dokter.
      */
     public function delete(int $doctorId): void
     {
@@ -67,7 +67,7 @@ class DoctorIndex extends Component
     }
 
     /**
-     * Handle the 'doctor-saved' event from DoctorForm.
+     * Menangani event 'doctor-saved' dari DoctorForm.
      */
     #[On('doctor-saved')]
     public function onDoctorSaved(): void
@@ -76,7 +76,7 @@ class DoctorIndex extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

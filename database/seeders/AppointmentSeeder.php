@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class AppointmentSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Menjalankan seeder database.
      */
     public function run(): void
     {
@@ -87,3 +87,4 @@ class AppointmentSeeder extends Seeder
         }
     }
 }
+

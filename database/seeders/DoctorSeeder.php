@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 class DoctorSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Menjalankan seeder database.
      */
     public function run(): void
     {
@@ -152,3 +152,4 @@ class DoctorSeeder extends Seeder
         }
     }
 }
+

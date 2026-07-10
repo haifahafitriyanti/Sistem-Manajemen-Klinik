@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    {{-- Invoice Detail Card --}}
+    {{-- Kartu Detail Invoice --}}
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
         <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 rounded-t-xl">
             <h2 class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Detail Invoice</h2>
@@ -53,9 +53,9 @@
         </div>
     </div>
 
-    {{-- Payment Form or Read-only --}}
+    {{-- Form Pembayaran atau Hanya-baca --}}
     @if($invoice->payment_status === 'fully_paid')
-        {{-- Read-only mode --}}
+        {{-- Mode hanya-baca --}}
         <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-6 py-5">
             <div class="flex items-start gap-3">
                 <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -73,7 +73,7 @@
             </div>
         </div>
 
-        {{-- Show final amounts read-only --}}
+        {{-- Tampilkan jumlah akhir hanya-baca --}}
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm px-6 py-5 space-y-3">
 
             <div class="flex justify-between text-base font-bold border-t border-slate-100 pt-3">
@@ -82,7 +82,7 @@
             </div>
         </div>
     @else
-        {{-- Payment form --}}
+        {{-- Form pembayaran --}}
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
             <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 rounded-t-xl">
                 <h2 class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Form Pembayaran</h2>
@@ -125,7 +125,7 @@
                     @error('paymentMethod') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Actions --}}
+                {{-- Aksi --}}
                 <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
                     <a href="{{ route('pos.index') }}"
                         class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">

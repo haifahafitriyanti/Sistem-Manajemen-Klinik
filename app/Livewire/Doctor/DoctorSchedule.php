@@ -22,7 +22,7 @@ class DoctorSchedule extends Component
     public array $daysOfWeek = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
     /**
-     * Get the validation rules.
+     * Mendapatkan aturan validasi.
      */
     protected function rules(): array
     {
@@ -54,7 +54,7 @@ class DoctorSchedule extends Component
     }
 
     /**
-     * Mount the component with the doctor ID from the route.
+     * Menginisialisasi komponen dengan ID dokter dari route.
      */
     public function mount(int $id): void
     {
@@ -67,7 +67,7 @@ class DoctorSchedule extends Component
     }
 
     /**
-     * Save a new schedule entry.
+     * Menyimpan data jadwal baru.
      */
     public function save(): void
     {
@@ -91,7 +91,7 @@ class DoctorSchedule extends Component
     }
 
     /**
-     * Delete a schedule entry.
+     * Menghapus data jadwal.
      */
     public function deleteSchedule(int $scheduleId): void
     {
@@ -105,7 +105,7 @@ class DoctorSchedule extends Component
     }
 
     /**
-     * Render the component.
+     * Merender komponen.
      */
     public function render()
     {

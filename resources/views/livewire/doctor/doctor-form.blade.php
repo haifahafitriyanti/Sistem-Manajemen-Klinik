@@ -1,6 +1,6 @@
 <div>
     <form wire:submit="save" class="space-y-5">
-        {{-- Name --}}
+        {{-- Nama --}}
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Nama Dokter <span class="text-red-500">*</span></label>
             <input wire:model="name" type="text" placeholder="Dr. Nama Lengkap"
@@ -10,7 +10,7 @@
             @enderror
         </div>
 
-        {{-- Specialization --}}
+        {{-- Spesialisasi --}}
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Spesialisasi <span class="text-red-500">*</span></label>
             <select wire:model="specialization"
@@ -25,7 +25,7 @@
             @enderror
         </div>
 
-        {{-- License Number --}}
+        {{-- No. Lisensi --}}
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">No. Lisensi</label>
             <input wire:model="license_number" type="text" placeholder="DS-XXXXX-XXXX"
@@ -35,7 +35,7 @@
             @enderror
         </div>
 
-        {{-- Phone --}}
+        {{-- Telepon --}}
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Nomor Telepon</label>
             <input wire:model="phone" type="text" placeholder="08xxxxxxxxxx"
@@ -45,7 +45,7 @@
             @enderror
         </div>
 
-        {{-- Consultation Fee --}}
+        {{-- Tarif Konsultasi --}}
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Tarif Konsultasi (Rp) <span class="text-red-500">*</span></label>
             <input wire:model="consultation_fee" type="number" min="0" step="1000" placeholder="150000"
@@ -55,18 +55,18 @@
             @enderror
         </div>
 
-        {{-- Photo Upload --}}
+        {{-- Unggah Foto --}}
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Foto Dokter</label>
 
-            {{-- Preview: new photo chosen (not yet saved) --}}
+            {{-- Pratinjau: foto baru dipilih (belum disimpan) --}}
             @if($newPhoto)
                 <div class="mb-2 flex items-center gap-3">
                     <img src="{{ $newPhoto->temporaryUrl() }}" alt="Foto baru"
                         class="w-12 h-12 rounded-full object-cover border-2 border-indigo-300">
                     <span class="text-xs text-indigo-500 font-medium">Foto baru dipilih — belum disimpan.</span>
                 </div>
-            {{-- Preview: existing photo from database --}}
+            {{-- Pratinjau: foto yang sudah ada di database --}}
             @elseif($existingPhotoPath)
                 <div class="mb-2 flex items-center gap-3">
                     <img src="{{ Storage::url($existingPhotoPath) }}" alt="Foto saat ini"
@@ -83,14 +83,14 @@
             @enderror
         </div>
 
-        {{-- Is Active --}}
+        {{-- Status Aktif --}}
         <div class="flex items-center gap-3">
             <input wire:model="is_active" type="checkbox" id="is_active"
                 class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
             <label for="is_active" class="text-sm font-medium text-slate-700">Dokter Aktif</label>
         </div>
 
-        {{-- Actions --}}
+        {{-- Aksi --}}
         <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
             <button type="button"
                 x-on:click="$dispatch('close-doctor-form')"
