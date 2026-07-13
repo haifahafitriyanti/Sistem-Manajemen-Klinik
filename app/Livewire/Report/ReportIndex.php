@@ -86,8 +86,13 @@ class ReportIndex extends Component
             ->orderByDesc('total_nominal')
             ->get();
 
-        $outstandingCount = Invoice::where('payment_status', 'unpaid')->count();
-        $outstandingAmount = Invoice::where('payment_status', 'unpaid')->sum('total_amount');
+        $outstandingCount = Invoice::where('payment_status', 'unpaid')
+            ->whereBetween('created_at', [$from, $to])
+            ->count();
+            
+        $outstandingAmount = Invoice::where('payment_status', 'unpaid')
+            ->whereBetween('created_at', [$from, $to])
+            ->sum('total_amount');
 
         // ─── Section C: Performa Dokter ───────────────────────────────────────
         $doctorPerformance = Doctor::select('doctors.id', 'doctors.name', 'doctors.specialization')
