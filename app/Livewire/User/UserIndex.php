@@ -3,7 +3,6 @@
 namespace App\Livewire\User;
 
 use App\Models\User;
-use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -83,7 +82,7 @@ class UserIndex extends Component
         }
 
         $user = User::findOrFail($userId);
-        
+
         $this->resetUserId = $user->id;
         $this->resetUserName = $user->name;
         $this->newPassword = '';
@@ -139,6 +138,7 @@ class UserIndex extends Component
         }
 
         $users = User::query()
+            ->with('doctor')
             ->when($this->filterRole, fn ($q) => $q->where('role', $this->filterRole))
             ->when($this->search, function ($q) {
                 $q->where(function ($inner) {

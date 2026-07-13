@@ -10,12 +10,12 @@ class DoctorCategoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'             => $this->id,
-            'name'           => $this->name,
-            'slug'           => $this->slug,
-            'description'    => $this->description,
-            'icon'           => $this->icon,
-            'doctors_count'  => $this->whenCounted('doctors'),
+            'id' => $this->id,
+            'name' => $this->name,
+            'slug' => $this->slug,
+            'description' => $this->description,
+            'icon' => $this->icon,
+            'doctors_count' => $this->whenCounted('doctors'),
         ];
     }
 }

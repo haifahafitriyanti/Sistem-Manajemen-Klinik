@@ -6,7 +6,7 @@
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">Laporan Statistik</h1>
             <p class="mt-1 text-sm text-slate-500">Ringkasan data pasien, pendapatan, dan performa dokter.</p>
         </div>
-        <button wire:click="exportReport"
+        <!-- <button wire:click="exportReport"
             wire:loading.attr="disabled"
             class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-60 transition-colors">
             <svg wire:loading.remove wire:target="exportReport" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -18,7 +18,7 @@
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
             </svg>
             Export Laporan ke Excel
-        </button>
+        </button> -->
     </div>
 
     {{-- Filter --}}

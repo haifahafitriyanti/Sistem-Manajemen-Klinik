@@ -126,7 +126,7 @@ class DoctorController extends Controller
                 ->exists();
 
             $slots[] = [
-                'time'      => $time,
+                'time' => $time,
                 'available' => ! $isBooked,
             ];
 
@@ -135,8 +135,8 @@ class DoctorController extends Controller
 
         return $this->success(
             [
-                'date'  => $date,
-                'day'   => $dayName,
+                'date' => $date,
+                'day' => $dayName,
                 'slots' => $slots,
             ],
             'Slots retrieved successfully'

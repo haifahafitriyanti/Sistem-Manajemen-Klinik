@@ -11,7 +11,7 @@ trait ApiResponds
         return response()->json([
             'success' => true,
             'message' => $message,
-            'data'    => $data,
+            'data' => $data,
         ], $status);
     }
 
@@ -20,7 +20,7 @@ trait ApiResponds
         $payload = [
             'success' => false,
             'message' => $message,
-            'data'    => null,
+            'data' => null,
         ];
 
         if ($errors !== null) {

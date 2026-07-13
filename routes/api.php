@@ -31,8 +31,8 @@ Route::middleware('throttle:60,1')->group(function () {
         ->where('id', '[0-9]+');
 });
 
-// Appointments — tighter rate limit (5 per minute)
-Route::middleware('throttle:5,1')->group(function () {
+// Appointments — tighter rate limit (10 per minute)
+Route::middleware('throttle:10,1')->group(function () {
     Route::post('/appointments', [AppointmentController::class, 'store'])
         ->name('api.appointments.store');
 });

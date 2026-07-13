@@ -63,9 +63,6 @@
 
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-2">
-                                <div class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-semibold text-xs">
-                                    {{ $user->initials() }}
-                                </div>
                                 <span class="font-medium text-slate-900">{{ $user->name }}</span>
                                 @if($isSelf)
                                     <span class="text-xs text-slate-400">(Anda)</span>

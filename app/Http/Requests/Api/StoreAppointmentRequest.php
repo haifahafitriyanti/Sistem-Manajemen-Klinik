@@ -25,22 +25,22 @@ class StoreAppointmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'doctor_id'      => [
+            'doctor_id' => [
                 'required',
                 'integer',
                 Rule::exists('doctors', 'id')->where('is_active', 1),
             ],
-            'patient_name'   => ['required', 'string', 'max:100'],
-            'patient_id'     => ['nullable', 'string', 'max:20'],
-            'phone'          => ['required', 'string', 'max:20'],
-            'email'          => ['nullable', 'email', 'max:150'],
+            'patient_name' => ['required', 'string', 'max:100'],
+            'patient_id' => ['nullable', 'string', 'max:20'],
+            'phone' => ['required', 'string', 'max:20'],
+            'email' => ['nullable', 'email', 'max:150'],
             // Accept either preferred_date (new) or date (legacy)
             'preferred_date' => ['required_without:date', 'date', 'after_or_equal:today'],
-            'date'           => ['required_without:preferred_date', 'date', 'after_or_equal:today'],
+            'date' => ['required_without:preferred_date', 'date', 'after_or_equal:today'],
             // Accept either preferred_time (new) or time_slot (legacy)
             'preferred_time' => ['required_without:time_slot', 'string'],
-            'time_slot'      => ['required_without:preferred_time', 'string'],
-            'complaint'      => ['nullable', 'string'],
+            'time_slot' => ['required_without:preferred_time', 'string'],
+            'complaint' => ['nullable', 'string'],
         ];
     }
 
@@ -77,16 +77,16 @@ class StoreAppointmentRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'doctor_id'      => 'dokter',
-            'patient_name'   => 'nama pasien',
-            'patient_id'     => 'nomor identitas',
-            'phone'          => 'nomor telepon',
-            'email'          => 'email',
+            'doctor_id' => 'dokter',
+            'patient_name' => 'nama pasien',
+            'patient_id' => 'nomor identitas',
+            'phone' => 'nomor telepon',
+            'email' => 'email',
             'preferred_date' => 'tanggal kunjungan',
-            'date'           => 'tanggal',
+            'date' => 'tanggal',
             'preferred_time' => 'jam kunjungan',
-            'time_slot'      => 'slot waktu',
-            'complaint'      => 'keluhan',
+            'time_slot' => 'slot waktu',
+            'complaint' => 'keluhan',
         ];
     }
 }

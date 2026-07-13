@@ -6,6 +6,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -29,13 +30,13 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         // Wrap ValidationException in the standard API envelope for api/* routes
-        $exceptions->render(function (\Illuminate\Validation\ValidationException $e, Request $request) {
+        $exceptions->render(function (ValidationException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
                     'success' => false,
                     'message' => $e->getMessage(),
-                    'data'    => null,
-                    'errors'  => $e->errors(),
+                    'data' => null,
+                    'errors' => $e->errors(),
                 ], 422);
             }
         });

@@ -40,8 +40,6 @@ class AppointmentController extends Controller
 
             $appointment = new Appointment($data);
             $appointment->status = 'waiting';
-            $appointment->save();
-
             $appointment->queue_number = $appointment->generateQueueNumber();
             $appointment->save();
 

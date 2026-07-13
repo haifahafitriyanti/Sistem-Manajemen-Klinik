@@ -3,6 +3,7 @@
 namespace App\Livewire\Doctor;
 
 use App\Models\Doctor;
+use App\Models\DoctorCategory;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -78,7 +79,7 @@ class DoctorForm extends Component
     {
         $this->validate();
 
-        $category = \App\Models\DoctorCategory::where('name', $this->specialization)->first();
+        $category = DoctorCategory::where('name', $this->specialization)->first();
 
         $data = [
             'name' => $this->name,

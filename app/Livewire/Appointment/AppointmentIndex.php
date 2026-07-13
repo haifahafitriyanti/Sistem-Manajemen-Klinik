@@ -53,6 +53,7 @@ class AppointmentIndex extends Component
     public function startExamination(int $appointmentId): void
     {
         $this->authorizeAccess();
+        $this->authorizeAppointmentAccess($appointmentId);
 
         Appointment::whereIn('status', ['waiting'])
             ->findOrFail($appointmentId)
@@ -64,6 +65,7 @@ class AppointmentIndex extends Component
      */
     public function initCancel(int $appointmentId): void
     {
+        $this->authorizeAppointmentAccess($appointmentId);
         $this->cancellingId = $appointmentId;
         $this->cancellationReason = '';
     }
@@ -83,6 +85,7 @@ class AppointmentIndex extends Component
     public function confirmCancel(int $appointmentId): void
     {
         $this->authorizeAccess();
+        $this->authorizeAppointmentAccess($appointmentId);
 
         Appointment::whereIn('status', ['waiting', 'in_progress'])
             ->findOrFail($appointmentId)
@@ -101,12 +104,20 @@ class AppointmentIndex extends Component
     public function render()
     {
         $this->authorizeAccess();
+        $user = auth()->user();
 
         $doctors = Doctor::active()->orderBy('name')->get();
 
         $appointments = Appointment::with('doctor')
             ->today()
-            ->when($this->filterDoctor, fn ($q) => $q->where('doctor_id', $this->filterDoctor))
+            ->when($user->isDoctor(), function ($q) use ($user) {
+                if ($user->doctor) {
+                    $q->where('doctor_id', $user->doctor->id);
+                } else {
+                    $q->where('doctor_id', -1); // Fallback
+                }
+            })
+            ->when($this->filterDoctor && !$user->isDoctor(), fn ($q) => $q->where('doctor_id', $this->filterDoctor))
             ->when($this->filterStatus, fn ($q) => $q->where('status', $this->filterStatus))
             ->when($this->search, function ($q) {
                 $q->where(function ($inner) {
@@ -128,6 +139,21 @@ class AppointmentIndex extends Component
     {
         if (! in_array(auth()->user()->role, ['admin', 'receptionist', 'doctor'])) {
             abort(403);
+        }
+    }
+
+    /**
+     * Memastikan jika user adalah dokter, ia hanya bisa memodifikasi appointment miliknya.
+     */
+    private function authorizeAppointmentAccess(int $appointmentId): void
+    {
+        $user = auth()->user();
+        
+        if ($user->isDoctor()) {
+            $appointment = Appointment::findOrFail($appointmentId);
+            if (!$user->doctor || $appointment->doctor_id !== $user->doctor->id) {
+                abort(403, 'Akses ditolak: Ini bukan antrean pasien Anda.');
+            }
         }
     }
 }

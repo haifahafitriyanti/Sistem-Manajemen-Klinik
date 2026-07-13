@@ -12,44 +12,44 @@ class DoctorCategorySeeder extends Seeder
     {
         $categories = [
             [
-                'name'        => 'Spesialis Anak',
+                'name' => 'Spesialis Anak',
                 'description' => 'Dokter spesialis kesehatan bayi, anak, dan remaja.',
-                'icon'        => 'baby',
+                'icon' => 'baby',
             ],
             [
-                'name'        => 'Spesialis Penyakit Dalam',
+                'name' => 'Spesialis Penyakit Dalam',
                 'description' => 'Menangani penyakit organ dalam seperti diabetes, hipertensi, dan gangguan metabolisme.',
-                'icon'        => 'stethoscope',
+                'icon' => 'stethoscope',
             ],
             [
-                'name'        => 'Spesialis Kandungan',
+                'name' => 'Spesialis Kandungan',
                 'description' => 'Dokter spesialis obstetri dan ginekologi untuk kesehatan reproduksi wanita.',
-                'icon'        => 'heart-pulse',
+                'icon' => 'heart-pulse',
             ],
             [
-                'name'        => 'Spesialis Bedah',
+                'name' => 'Spesialis Bedah',
                 'description' => 'Menangani tindakan operasi dan bedah umum.',
-                'icon'        => 'scissors',
+                'icon' => 'scissors',
             ],
             [
-                'name'        => 'Spesialis Jantung',
+                'name' => 'Spesialis Jantung',
                 'description' => 'Dokter spesialis kardiologi untuk penyakit jantung dan pembuluh darah.',
-                'icon'        => 'heart',
+                'icon' => 'heart',
             ],
             [
-                'name'        => 'Spesialis Saraf',
+                'name' => 'Spesialis Saraf',
                 'description' => 'Menangani gangguan sistem saraf seperti stroke, migrain, dan epilepsi.',
-                'icon'        => 'brain',
+                'icon' => 'brain',
             ],
             [
-                'name'        => 'Spesialis Mata',
+                'name' => 'Spesialis Mata',
                 'description' => 'Dokter spesialis untuk masalah penglihatan dan penyakit pada mata.',
-                'icon'        => 'eye',
+                'icon' => 'eye',
             ],
             [
-                'name'        => 'Spesialis Gigi',
+                'name' => 'Spesialis Gigi',
                 'description' => 'Dokter spesialis untuk perawatan kesehatan gigi, gusi, dan mulut.',
-                'icon'        => 'smile',
+                'icon' => 'smile',
             ],
         ];
 
@@ -57,7 +57,7 @@ class DoctorCategorySeeder extends Seeder
             DoctorCategory::firstOrCreate(
                 ['slug' => Str::slug($cat['name'])],
                 array_merge($cat, [
-                    'slug'      => Str::slug($cat['name']),
+                    'slug' => Str::slug($cat['name']),
                     'is_active' => 1,
                 ])
             );

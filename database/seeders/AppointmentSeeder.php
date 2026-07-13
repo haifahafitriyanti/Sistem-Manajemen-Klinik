@@ -87,4 +87,3 @@ class AppointmentSeeder extends Seeder
         }
     }
 }
-

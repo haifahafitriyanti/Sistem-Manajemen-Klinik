@@ -120,9 +120,38 @@ class Appointment extends Model
      */
     public function generateQueueNumber(): int
     {
-        return self::where('doctor_id', $this->doctor_id)
-            ->whereDate('date', $this->date)
-            ->where('status', '!=', 'cancelled')
-            ->count() + 1;
+        // Pastikan format date aman dari instance Carbon yang sudah ada waktunya (misal: "2026-07-13 00:00:00")
+        $dateString = \Illuminate\Support\Carbon::parse($this->date)->format('Y-m-d');
+
+        // 1. Dapatkan nama hari dalam bahasa Indonesia untuk mencari jadwal dokter
+        $dayName = ucfirst(\Illuminate\Support\Carbon::parse($dateString)->locale('id')->dayName);
+
+        // 2. Ambil jadwal dokter yang aktif pada hari tersebut
+        $schedule = DoctorSchedule::where('doctor_id', $this->doctor_id)
+            ->where('day_of_week', $dayName)
+            ->where('is_active', 1)
+            ->first();
+
+        // Fallback: Jika jadwal tidak ditemukan (seharusnya tidak terjadi), kembali ke logika awal
+        if (! $schedule) {
+            return self::where('doctor_id', $this->doctor_id)
+                ->whereDate('date', $dateString)
+                ->where('status', '!=', 'cancelled')
+                ->count() + 1;
+        }
+
+        // 3. Hitung selisih waktu antara jam praktek dimulai dengan jam slot pasien
+        $startTime = \Illuminate\Support\Carbon::parse($dateString . ' ' . $schedule->start_time);
+        $appointmentTime = \Illuminate\Support\Carbon::parse($dateString . ' ' . $this->time_slot);
+
+        $diffInMinutes = $startTime->diffInMinutes($appointmentTime, false);
+        
+        if ($diffInMinutes < 0) {
+            return 1; // Fallback jika time_slot lebih awal dari start_time
+        }
+
+        // 4. Nomor antrian adalah (selisih menit dibagi durasi slot) ditambah 1
+        // Contoh: Beda 60 menit dengan durasi 30 menit per slot -> (60 / 30) + 1 = 3
+        return (int) floor($diffInMinutes / $schedule->slot_duration_minutes) + 1;
     }
 }

@@ -77,4 +77,12 @@ class User extends Authenticatable implements PasskeyUser
     {
         return $this->role === 'receptionist';
     }
+
+    /**
+     * Dapatkan data dokter yang terkait dengan pengguna ini (berdasarkan nama).
+     */
+    public function doctor()
+    {
+        return $this->hasOne(Doctor::class, 'name', 'name');
+    }
 }

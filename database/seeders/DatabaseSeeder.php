@@ -3,9 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Database\Seeders\AppointmentSeeder;
-use Database\Seeders\DoctorCategorySeeder;
-use Database\Seeders\DoctorSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
