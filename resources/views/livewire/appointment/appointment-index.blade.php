@@ -107,6 +107,9 @@
                                 <p class="text-xs text-slate-400">{{ $apt->patient_id }}</p>
                             @endif
                             <p class="text-xs text-slate-400">{{ $apt->phone }}</p>
+                            @if($apt->insurance_type)
+                                <p class="text-[10px] font-bold text-indigo-600 mt-0.5 uppercase tracking-wider">{{ $apt->insurance_type }}</p>
+                            @endif
                         </td>
 
                         {{-- Dokter --}}

@@ -24,6 +24,7 @@ class Appointment extends Model
     protected $fillable = [
         'doctor_id',
         'patient_name',
+        'insurance_type',
         'patient_id',
         'phone',
         'email',

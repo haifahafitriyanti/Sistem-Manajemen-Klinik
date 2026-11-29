@@ -18,6 +18,8 @@ class AppointmentForm extends Component
 
     public string $phone = '';
 
+    public string $insurance_type = 'umum';
+
     public string $date = '';
 
     public string $time_slot = '';
@@ -145,6 +147,7 @@ class AppointmentForm extends Component
         return [
             'doctor_id' => ['required', 'integer', 'exists:doctors,id'],
             'patient_name' => ['required', 'string', 'max:100'],
+            'insurance_type' => ['required', 'string', 'in:umum,vip,vvip'],
             'patient_id' => ['nullable', 'string', 'max:20'],
             'phone' => ['required', 'string', 'max:20'],
             'date' => ['required', 'date', 'after_or_equal:today'],
@@ -183,6 +186,7 @@ class AppointmentForm extends Component
         $appointment = new Appointment([
             'doctor_id' => $this->doctor_id,
             'patient_name' => $this->patient_name,
+            'insurance_type' => $this->insurance_type,
             'patient_id' => $this->patient_id ?: null,
             'phone' => $this->phone,
             'date' => $this->date,
@@ -196,7 +200,7 @@ class AppointmentForm extends Component
 
         $this->dispatch('appointment-saved');
 
-        $this->reset(['patient_name', 'patient_id', 'phone', 'time_slot', 'complaint']);
+        $this->reset(['patient_name', 'insurance_type', 'patient_id', 'phone', 'time_slot', 'complaint']);
         $this->loadAvailableSlots();
     }
 
