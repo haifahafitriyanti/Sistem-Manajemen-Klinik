@@ -1,0 +1,56 @@
+# Vercel Container Runtime — Laravel 13 + Livewire 4 + FrankenPHP (PHP 8.4)
+FROM dunglas/frankenphp:1-php8.4-bookworm
+
+# Use production PHP settings & install all required extensions (incl. gd, zip, pdo_pgsql)
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && install-php-extensions \
+        pdo_pgsql \
+        pgsql \
+        gd \
+        zip \
+        mbstring \
+        bcmath \
+        intl \
+        opcache \
+        exif
+
+# Install Composer 2 binary
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+
+# Copy application source (including pre-built public/build assets; secrets excluded via .dockerignore)
+COPY . .
+
+# Verify all Composer platform requirements (no --ignore-platform-reqs) & install production deps
+RUN composer check-platform-reqs --no-dev \
+    && composer install \
+        --no-dev \
+        --no-interaction \
+        --no-progress \
+        --prefer-dist \
+        --optimize-autoloader
+
+# Verify pre-built Vite manifest is present
+RUN test -s /app/public/build/manifest.json
+
+# Configure Caddyfile
+COPY Caddyfile /etc/caddy/Caddyfile
+
+# Ensure writable /tmp paths exist at container startup (Vercel root FS is read-only)
+ENV PORT=80
+ENV APP_ENV=production
+ENV APP_DEBUG=false
+ENV LOG_CHANNEL=stderr
+ENV SESSION_DRIVER=database
+ENV CACHE_STORE=database
+ENV APP_CONFIG_CACHE=/tmp/config.php
+ENV APP_EVENTS_CACHE=/tmp/events.php
+ENV APP_PACKAGES_CACHE=/tmp/packages.php
+ENV APP_ROUTES_CACHE=/tmp/routes.php
+ENV APP_SERVICES_CACHE=/tmp/services.php
+ENV VIEW_COMPILED_PATH=/tmp/storage/framework/views
+ENV LARAVEL_EXCEL_TMP_PATH=/tmp/excel
+ENV LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK=supabase_private
+
+CMD ["sh", "-c", "mkdir -p /tmp/storage/framework/views /tmp/storage/framework/cache/data /tmp/storage/framework/sessions /tmp/storage/logs /tmp/excel && exec frankenphp run --config /etc/caddy/Caddyfile"]
