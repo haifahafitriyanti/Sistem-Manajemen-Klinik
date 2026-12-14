@@ -2,6 +2,7 @@
   "version": 2,
   "regions": ["hnd1"],
   "framework": null,
+  "buildCommand": "test -s public/build/manifest.json",
   "outputDirectory": "public",
   "functions": {
     "api/index.php": {
