@@ -20,7 +20,7 @@ class SpecializationController extends Controller
     public function index(): JsonResponse
     {
         $categories = DoctorCategory::active()
-            ->withCount(['doctors' => fn ($q) => $q->where('is_active', 1)])
+            ->withCount(['doctors' => fn ($q) => $q->where('is_active', true)])
             ->orderBy('name')
             ->get();
 

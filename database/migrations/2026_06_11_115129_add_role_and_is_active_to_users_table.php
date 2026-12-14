@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->enum('role', ['admin', 'doctor', 'cashier', 'receptionist'])->default('receptionist');
-            $table->tinyInteger('is_active')->default(1);
+            $table->boolean('is_active')->default(true);
 
             $table->index('role');
         });

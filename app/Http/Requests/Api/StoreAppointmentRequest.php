@@ -28,7 +28,7 @@ class StoreAppointmentRequest extends FormRequest
             'doctor_id' => [
                 'required',
                 'integer',
-                Rule::exists('doctors', 'id')->where('is_active', 1),
+                Rule::exists('doctors', 'id')->where('is_active', true),
             ],
             'patient_name' => ['required', 'string', 'max:100'],
             'insurance_type' => ['required', 'string', 'in:umum,bpjs,asuransi_lain'],

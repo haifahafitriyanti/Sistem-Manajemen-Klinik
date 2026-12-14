@@ -71,6 +71,6 @@ class Doctor extends Model
      */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('is_active', 1);
+        return $query->where('is_active', true);
     }
 }

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->time('start_time');
             $table->time('end_time');
             $table->integer('slot_duration_minutes')->default(30);
-            $table->tinyInteger('is_active')->default(1);
+            $table->boolean('is_active')->default(true);
             $table->unique(['doctor_id', 'day_of_week'], 'unique_doctor_day');
         });
     }

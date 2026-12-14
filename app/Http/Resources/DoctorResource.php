@@ -21,7 +21,7 @@ class DoctorResource extends JsonResource
             'slug' => $this->slug,
             'specialization' => $this->specialization,
             'consultation_fee' => (int) $this->consultation_fee,
-            'photo' => $this->photo ? Storage::url($this->photo) : null,
+            'photo' => $this->photo ? Storage::disk(config('filesystems.doctor_photo_disk', 'public'))->url($this->photo) : null,
             'bio' => $this->bio,
             'years_experience' => $this->years_experience,
             'category' => $this->whenLoaded('category', fn () => [

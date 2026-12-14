@@ -130,7 +130,7 @@ class Appointment extends Model
         // 2. Ambil jadwal dokter yang aktif pada hari tersebut
         $schedule = DoctorSchedule::where('doctor_id', $this->doctor_id)
             ->where('day_of_week', $dayName)
-            ->where('is_active', 1)
+            ->where('is_active', true)
             ->first();
 
         // Fallback: Jika jadwal tidak ditemukan (seharusnya tidak terjadi), kembali ke logika awal

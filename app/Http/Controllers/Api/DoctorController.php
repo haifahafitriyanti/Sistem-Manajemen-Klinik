@@ -24,9 +24,9 @@ class DoctorController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Doctor::where('is_active', 1)
+        $query = Doctor::where('is_active', true)
             ->with([
-                'schedules' => fn ($q) => $q->where('is_active', 1)->orderBy('day_of_week'),
+                'schedules' => fn ($q) => $q->where('is_active', true)->orderBy('day_of_week'),
                 'category',
             ])
             ->orderBy('name');
@@ -58,10 +58,10 @@ class DoctorController extends Controller
      */
     public function show(string $slug): JsonResponse
     {
-        $doctor = Doctor::where('is_active', 1)
+        $doctor = Doctor::where('is_active', true)
             ->where('slug', $slug)
             ->with([
-                'schedules' => fn ($q) => $q->where('is_active', 1)->orderBy('day_of_week'),
+                'schedules' => fn ($q) => $q->where('is_active', true)->orderBy('day_of_week'),
                 'category',
             ])
             ->first();
@@ -91,7 +91,7 @@ class DoctorController extends Controller
         $date = $validated['date'];
 
         // Resolve doctor
-        $doctor = Doctor::where('is_active', 1)->find($id);
+        $doctor = Doctor::where('is_active', true)->find($id);
 
         if (! $doctor) {
             return $this->error('Dokter tidak ditemukan', 404);
@@ -103,12 +103,19 @@ class DoctorController extends Controller
         // Find the active schedule for this day
         $schedule = DoctorSchedule::where('doctor_id', $id)
             ->where('day_of_week', $dayName)
-            ->where('is_active', 1)
+            ->where('is_active', true)
             ->first();
 
         if (! $schedule) {
             return $this->error('Dokter tidak praktik pada hari ini', 404);
         }
+
+        // Fetch all booked slots for this doctor & date in a single query (eliminates N+1)
+        $bookedSlots = Appointment::where('doctor_id', $id)
+            ->whereDate('date', $date)
+            ->where('status', '!=', 'cancelled')
+            ->pluck('time_slot')
+            ->flip();
 
         // Generate all slots from start_time to end_time with interval = slot_duration_minutes
         $slots = [];
@@ -118,16 +125,9 @@ class DoctorController extends Controller
         while ($cursor->lt($end)) {
             $time = $cursor->format('H:i');
 
-            // Check if this slot is already booked (any non-cancelled appointment)
-            $isBooked = Appointment::where('doctor_id', $id)
-                ->whereDate('date', $date)
-                ->where('time_slot', $time)
-                ->where('status', '!=', 'cancelled')
-                ->exists();
-
             $slots[] = [
                 'time' => $time,
-                'available' => ! $isBooked,
+                'available' => ! $bookedSlots->has($time),
             ];
 
             $cursor->addMinutes($schedule->slot_duration_minutes);

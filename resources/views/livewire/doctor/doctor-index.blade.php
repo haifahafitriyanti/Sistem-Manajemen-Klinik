@@ -47,7 +47,7 @@
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
                                 @if($doctor->photo)
-                                    <img src="{{ Storage::url($doctor->photo) }}" alt="{{ $doctor->name }}"
+                                    <img src="{{ Storage::disk(config('filesystems.doctor_photo_disk', 'public'))->url($doctor->photo) }}" alt="{{ $doctor->name }}"
                                         class="w-8 h-8 rounded-full object-cover border border-slate-200">
                                 @else
                                     <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-semibold text-xs">

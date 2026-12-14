@@ -35,8 +35,4 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reports', ReportIndex::class)->name('reports.index');
 });
 
-Route::get('/test-doctor-form-view', function () {
-    return view('livewire.doctor.doctor-form');
-});
-
 require __DIR__.'/settings.php';

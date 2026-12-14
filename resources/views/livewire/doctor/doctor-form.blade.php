@@ -69,7 +69,7 @@
             {{-- Pratinjau: foto yang sudah ada di database --}}
             @elseif($existingPhotoPath)
                 <div class="mb-2 flex items-center gap-3">
-                    <img src="{{ Storage::url($existingPhotoPath) }}" alt="Foto saat ini"
+                    <img src="{{ Storage::disk(config('filesystems.doctor_photo_disk', 'public'))->url($existingPhotoPath) }}" alt="Foto saat ini"
                         class="w-12 h-12 rounded-full object-cover border border-slate-200">
                     <span class="text-xs text-slate-400">Foto saat ini — upload baru untuk mengganti.</span>
                 </div>

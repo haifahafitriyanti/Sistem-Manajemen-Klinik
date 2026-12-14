@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('slug', 120)->unique();
             $table->text('description')->nullable();
             $table->string('icon', 100)->nullable();
-            $table->tinyInteger('is_active')->default(1);
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

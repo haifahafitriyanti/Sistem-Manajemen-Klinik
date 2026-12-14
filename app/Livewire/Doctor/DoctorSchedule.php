@@ -83,7 +83,7 @@ class DoctorSchedule extends Component
             'start_time' => $this->start_time,
             'end_time' => $this->end_time,
             'slot_duration_minutes' => $this->slot_duration_minutes,
-            'is_active' => 1,
+            'is_active' => true,
         ]);
 
         $this->reset(['day_of_week', 'start_time', 'end_time']);

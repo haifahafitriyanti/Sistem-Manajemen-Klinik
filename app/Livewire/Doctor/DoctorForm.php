@@ -88,27 +88,39 @@ class DoctorForm extends Component
             'license_number' => $this->license_number,
             'phone' => $this->phone,
             'consultation_fee' => $this->consultation_fee,
-            'is_active' => $this->is_active ? 1 : 0,
+            'is_active' => $this->is_active,
         ];
 
-        if ($this->newPhoto) {
-            // File baru dipilih — simpan dan perbarui kolom foto.
-            $newPath = $this->newPhoto->store('doctors', 'public');
-            $data['photo'] = $newPath;
+        $disk = config('filesystems.doctor_photo_disk', 'public');
+        $oldPhotoPath = $this->existingPhotoPath;
+        $uploadedNewPath = null;
 
-            // Hapus file lama agar tidak ada file usang yang menumpuk di storage.
-            if ($this->existingPhotoPath) {
-                Storage::disk('public')->delete($this->existingPhotoPath);
-            }
+        if ($this->newPhoto) {
+            // File baru dipilih — simpan ke disk aktif (Supabase Storage di prod/lokal, public di test).
+            $uploadedNewPath = $this->newPhoto->store('doctors', $disk);
+            $data['photo'] = $uploadedNewPath;
         }
         // Jika $newPhoto adalah null, key 'photo' sengaja dihilangkan dari $data
         // agar path yang ada di database tetap dipertahankan (tidak berubah).
 
-        if ($this->doctorId) {
-            $doctor = Doctor::findOrFail($this->doctorId);
-            $doctor->update($data);
-        } else {
-            Doctor::create($data);
+        try {
+            if ($this->doctorId) {
+                $doctor = Doctor::findOrFail($this->doctorId);
+                $doctor->update($data);
+            } else {
+                Doctor::create($data);
+            }
+        } catch (\Throwable $e) {
+            // Jika simpan DB gagal, bersihkan file baru yang sempat terunggah agar tidak orphan.
+            if ($uploadedNewPath) {
+                Storage::disk($disk)->delete($uploadedNewPath);
+            }
+            throw $e;
+        }
+
+        // Hapus foto lama HANYA setelah upload baru dan penyimpanan database berhasil.
+        if ($uploadedNewPath && $oldPhotoPath && $oldPhotoPath !== $uploadedNewPath) {
+            Storage::disk($disk)->delete($oldPhotoPath);
         }
 
         $this->dispatch('doctor-saved');
